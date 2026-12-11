@@ -1,0 +1,332 @@
+/* =========================
+   WHITE PAINTING PORTFOLIO
+   Continuous slider + clickable image gallery
+   ========================= */
+.portfolio-hero {
+    background-color: blueviolet;
+    color: #fff;
+    padding: 20px;
+}
+
+.portfolio-section {
+    padding: 90px 0 100px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.portfolio-heading {
+    max-width: 900px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.portfolio-heading span {
+    color: #777;
+    font-weight: 700;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.portfolio-heading h2 {
+    color: #17121F;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    margin: 10px 0 12px;
+}
+
+.portfolio-heading p { display: none; }
+
+.portfolio-color-line {
+    width: 72px;
+    height: 4px;
+    margin: 18px auto 0;
+    border-radius: 20px;
+    background: #D6A64A;
+}
+
+/* Automatic featured-project slider below the purple hero. No arrows or hover pause. */
+.portfolio-slider-section {
+    padding: 34px 0 0;
+    background: #fff;
+}
+
+.portfolio-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin: 0 auto 0;
+    padding: 0 0 18px;
+}
+
+.portfolio-slider::before,
+.portfolio-slider::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 18px;
+    width: clamp(12px, 3vw, 42px);
+    z-index: 2;
+    pointer-events: none;
+}
+.portfolio-slider::before { left: 0; background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
+.portfolio-slider::after { right: 0; background: linear-gradient(270deg, #fff, rgba(255,255,255,0)); }
+
+.portfolio-track {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: max-content;
+    animation: portfolioContinuousLoop 22s linear infinite;
+    will-change: transform;
+}
+
+@keyframes portfolioContinuousLoop {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.portfolio-slide {
+    flex: 0 0 clamp(250px, 31vw, 430px);
+    height: clamp(220px, 29vw, 360px);
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f3f3f3;
+    box-shadow: 0 12px 35px rgba(0,0,0,.10);
+}
+
+.portfolio-slide img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    cursor: zoom-in;
+    /* No hover animation or scaling. */
+}
+
+.portfolio-gallery-heading {
+    margin-top: 0;
+    margin-bottom: 38px;
+}
+
+/* Clean gallery grid: photographs only, with no text overlay. */
+.portfolio-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.portfolio-gallery-item {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(23, 18, 31, .06);
+    border-radius: 14px;
+    background: #f3f3f3;
+    cursor: zoom-in;
+    box-shadow: 0 8px 24px rgba(0,0,0,.07);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.portfolio-gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.portfolio-gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(23, 18, 31, .14);
+}
+
+.portfolio-gallery-item:hover img {
+    transform: scale(1.035);
+}
+
+.portfolio-gallery-item:focus-visible,
+.portfolio-cta-button:focus-visible,
+.portfolio-cta-phone:focus-visible {
+    outline: 3px solid #D6A64A;
+    outline-offset: 4px;
+}
+
+
+/* Clear next step after the project gallery */
+.portfolio-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin: 64px auto 0;
+    padding: clamp(26px, 4vw, 46px);
+    max-width: 1440px;
+    border: 1px solid #eee8f4;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #faf8fc 0%, #fff 75%);
+}
+
+.portfolio-cta-copy { max-width: 680px; }
+.portfolio-cta-copy > span {
+    color: #7450a8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+.portfolio-cta-copy h2 {
+    margin: 9px 0 10px;
+    color: #17121F;
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+}
+.portfolio-cta-copy p { margin: 0; color: #68636e; line-height: 1.7; }
+.portfolio-cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; flex-shrink: 0; }
+.portfolio-cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    background: #6f3fa0;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+.portfolio-cta-button:hover { background: #593080; color: #fff; transform: translateY(-2px); }
+.portfolio-cta-phone { color: #514b58; font-size: 13px; font-weight: 700; text-decoration: none; }
+.portfolio-cta-phone:hover { color: #6f3fa0; }
+
+/* Full-screen expanded picture viewer */
+.portfolio-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    background: rgba(12, 10, 16, .92);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.portfolio-lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.portfolio-lightbox img {
+    display: block;
+    max-width: min(1200px, 94vw);
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.portfolio-lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 46px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+body.portfolio-lightbox-open { overflow: hidden; }
+
+@media (max-width: 991px) {
+    .portfolio-section { padding: 70px 0 80px; }
+    .portfolio-slider-section { padding-top: 26px; }
+    .portfolio-track { gap: 14px; animation-duration: 60s; }
+    .portfolio-slide { flex-basis: 42vw; height: 300px; }
+    .portfolio-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+
+@media (max-width: 576px) {
+    .portfolio-section { padding: 55px 0 65px; }
+    .portfolio-heading { margin-bottom: 30px; }
+    .portfolio-heading h2 { font-size: 38px; }
+    .portfolio-heading span { font-size: 11px; letter-spacing: 3px; }
+    .portfolio-slider-section { padding-top: 20px; }
+    .portfolio-slider { margin-bottom: 0; }
+    .portfolio-track { gap: 12px; animation-duration: 48s; }
+    .portfolio-slide { flex-basis: 78vw; height: 245px; border-radius: 12px; }
+    .portfolio-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .portfolio-gallery-item { border-radius: 10px; }
+    .portfolio-cta { margin-top: 38px; padding: 24px 18px; flex-direction: column; align-items: stretch; gap: 20px; border-radius: 14px; }
+    .portfolio-cta-actions { align-items: stretch; }
+    .portfolio-cta-button { width: 100%; }
+    .portfolio-cta-phone { text-align: center; }
+    .portfolio-lightbox { padding: 42px 12px; }
+    .portfolio-lightbox img { max-width: 96vw; max-height: 82vh; }
+    .portfolio-lightbox-close { right: 14px; top: 8px; }
+}
+
+/* Respect visitors who request reduced motion, while keeping the standard loop continuous. */
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-track { animation-duration: 180s; }
+    .portfolio-gallery-item, .portfolio-gallery-item img, .portfolio-cta-button { transition: none; }
+}
+
+/* Mobile width/overflow safety fix */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    margin-right: 0;
+    overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+    html,
+    body {
+        overflow-x: hidden;
+    }
+}
+
+@media (max-width: 576px) {
+    .portfolio-hero,
+    .portfolio-section,
+    .portfolio-slider,
+    .portfolio-gallery {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .portfolio-section {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .portfolio-section > .container-fluid {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .portfolio-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
